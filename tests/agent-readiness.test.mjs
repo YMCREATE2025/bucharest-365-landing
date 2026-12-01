@@ -42,7 +42,7 @@ test('llms.txt follows the format and has when-to-use guidance', () => {
   assert.match(t, /^## When to use this site$/m);
   assert.match(t, /^## How an agent should call it$/m);
   assert.match(t, /https:\/\/wa\.me\/972544709642/);
-  assert.match(t, /400 EUR[\s\S]*500 EUR[\s\S]*700 EUR/);
+  assert.match(t, /Silver[\s\S]*Gold[\s\S]*Platinum/);
 });
 
 test('404.html is helpful and points agents to llms.txt and the sitemap', () => {
@@ -61,7 +61,8 @@ test('markdown twins exist for every public page', () => {
     assert.match(t, /^# /m);
     assert.doesNotMatch(t, /<script|<div/);
   }
-  assert.match(read('md/bachelor.md'), /700€ לאדם · מינימום 10 חברים/);
+  assert.match(read('md/bachelor.md'), /מינימום 10 חברים/);
+  assert.doesNotMatch(read('md/bachelor.md'), /(400|500|700)€/);
 });
 
 test('prefersMarkdown parses Accept headers', () => {
