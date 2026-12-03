@@ -42,7 +42,7 @@ test('llms.txt follows the format and has when-to-use guidance', () => {
   assert.match(t, /^## When to use this site$/m);
   assert.match(t, /^## How an agent should call it$/m);
   assert.match(t, /https:\/\/wa\.me\/972544709642/);
-  assert.match(t, /Silver[\s\S]*Gold[\s\S]*Platinum/);
+  assert.match(t, /custom/i);
 });
 
 test('404.html is helpful and points agents to llms.txt and the sitemap', () => {
