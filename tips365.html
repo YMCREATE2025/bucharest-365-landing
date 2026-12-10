@@ -176,12 +176,14 @@
   .rate-box{background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
   .rate-label{font-size:0.76rem;color:var(--text-dim);letter-spacing:0.3px;}
   .rate-value{font-size:1.5rem;font-weight:800;color:var(--gold-light);text-shadow:var(--neon-text);}
+  .rate-disclaimer{margin-top:8px;font-size:0.72rem;line-height:1.6;color:var(--text-dim);opacity:0.75;text-align:center;max-width:760px;margin-inline:auto;}
   .rate-updated{font-size:0.7rem;color:var(--text-dim);opacity:0.7;}
   @media (max-width:600px){ .rate-grid{grid-template-columns:1fr;} }
   .tip-img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;margin-bottom:14px;display:block;}
   .weather-box{margin-top:14px;background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;}
   .weather-label{font-size:0.8rem;color:var(--text-dim);letter-spacing:0.5px;}
   .weather-value{font-size:2.1rem;font-weight:800;color:var(--gold-light);text-shadow:var(--neon-text);}
+  .weather-daynight{font-size:1rem;font-weight:600;color:var(--text);}
   .weather-updated{font-size:0.75rem;color:var(--text-dim);opacity:0.7;}
   @media (max-width:800px){
     .tip-grid{grid-template-columns:1fr;}
@@ -346,6 +348,7 @@
         <div class="weather-box">
           <span class="weather-label">הטמפרטורה כרגע בבוקרשט</span>
           <span class="weather-value" id="weather-value">טוען...</span>
+          <span class="weather-daynight" id="weather-daynight"></span>
           <span class="weather-updated" id="weather-updated"></span>
         </div>
       </div>
@@ -370,6 +373,7 @@
           </div>
         </div>
         <div class="rate-updated" id="rate-updated" style="margin-top:10px;"></div>
+        <p class="rate-disclaimer">* השערים מוצגים להמחשה בלבד, נלקחים ממקור חיצוני ועשויים להשתנות. ט.ל.ח (טעות לעולם חוזרת). המידע אינו מהווה ייעוץ פיננסי, ו-Bucharest365 ומפעיליה אינם אחראים לדיוק הנתונים או לכל נזק או הפסד שייגרמו משימוש בהם. מומלץ לבדוק את השער העדכני בעת ההמרה בפועל.</p>
       </div>
 
       <div class="tip-block">
@@ -549,15 +553,20 @@ document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){
 (function(){
   var wEl = document.getElementById('weather-value');
   var wUpdEl = document.getElementById('weather-updated');
+  var dayEl = document.getElementById('weather-daynight');
   if(!wEl) return;
   var weatherLabels = {0: "בהיר", 1: "בהיר בעיקר", 2: "מעונן חלקית", 3: "מעונן", 45: "ערפל", 48: "ערפל קפוא", 51: "טפטוף קל", 53: "טפטוף", 55: "טפטוף חזק", 61: "גשם קל", 63: "גשם", 65: "גשם חזק", 71: "שלג קל", 73: "שלג", 75: "שלג חזק", 80: "ממטרים קלים", 81: "ממטרים", 82: "ממטרים חזקים", 95: "סופת רעמים"};
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=44.43&longitude=26.10&current_weather=true&timezone=Europe%2FBucharest')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=44.43&longitude=26.10&current_weather=true&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FBucharest')
     .then(function(r){ return r.json(); })
     .then(function(data){
       var cw = data.current_weather;
       if(!cw) throw new Error('no weather');
       var desc = weatherLabels[cw.weathercode] || '';
       wEl.textContent = Math.round(cw.temperature) + '°C' + (desc ? ' · ' + desc : '');
+      var dl = data.daily;
+      if(dl && dl.temperature_2m_max && dl.temperature_2m_min && dayEl){
+        dayEl.textContent = '☀️ יום ' + Math.round(dl.temperature_2m_max[0]) + '°C  ·  🌙 לילה ' + Math.round(dl.temperature_2m_min[0]) + '°C';
+      }
       var t = cw.time ? cw.time.replace('T', ' ') : '';
       wUpdEl.textContent = t ? 'מעודכן ל-' + t : '';
     })
