@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>פאנל ניהול | Bucharest365</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2325D366'/%3E%3Cstop offset='1' stop-color='%23128C7E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Crect x='20' y='28' width='24' height='18' rx='4' fill='%23ffffff'/%3E%3Cpath d='M24 28v-6a8 8 0 0 1 16 0v6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='37' r='3' fill='%23128C7E'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0f; --bg-alt:#111116; --card:#16161c;
+    --gold:#FF14FE; --gold-light:#FFA9FE;
+    --wa-green:#25D366; --wa-green-dark:#128C7E;
+    --text:#f2f0ea; --text-dim:#a8a5ad;
+    --border:rgba(255,20,254,0.35);
+    --neon-box-soft:0 0 4px rgba(255,169,254,0.16), 0 0 9px rgba(255,20,254,0.16), 0 0 18px rgba(255,20,254,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Noto Sans Hebrew','Segoe UI',Arial,sans-serif;line-height:1.6;min-height:100vh;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 80px;}
+  a{color:var(--gold-light);}
+
+  /* Login screen */
+  #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .login-box{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:40px 32px;max-width:380px;width:100%;box-shadow:var(--neon-box-soft);text-align:center;}
+  .login-box h1{font-size:1.3rem;margin-bottom:8px;}
+  .login-box p{color:var(--text-dim);font-size:0.85rem;margin-bottom:24px;}
+  .login-box input{width:100%;padding:13px 16px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border);color:var(--text);font-size:1.1rem;letter-spacing:4px;text-align:center;margin-bottom:16px;}
+  .login-box input:focus{outline:none;border-color:var(--gold);}
+  .login-box button{width:100%;padding:13px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:0.95rem;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#fff;}
+  #login-error{color:#ff6b6b;font-size:0.85rem;margin-top:12px;display:none;}
+
+  /* Dashboard */
+  #dashboard{display:none;}
+  header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+  header.top h1{font-size:1.4rem;}
+  header.top .sub{color:var(--text-dim);font-size:0.85rem;}
+  .logout-btn{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:0.85rem;}
+  .logout-btn:hover{color:var(--gold-light);border-color:var(--gold);}
+
+  .cards-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:32px;}
+  .cards-row .links-card{grid-column:1/-1;}
+  .cards-row .stat-card{padding:14px 10px;}
+  .cards-row .stat-card .num{font-size:1.6rem;}
+  .cards-row .stat-card .lbl{font-size:0.75rem;line-height:1.3;}
+  @media (max-width:1100px){.cards-row{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  @media (max-width:600px){.cards-row{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .stat-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--neon-box-soft);}
+  .stat-card .num{font-size:2rem;font-weight:800;color:var(--gold-light);text-shadow:0 0 8px rgba(255,20,254,0.3);}
+  #stat-whatsapp-clicks .num{color:var(--wa-green);text-shadow:0 0 8px rgba(37,211,102,0.35);}
+  .stat-card .lbl{color:var(--text-dim);font-size:0.85rem;margin-top:4px;}
+  .links-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--neon-box-soft);}
+  .links-card h3{font-size:0.95rem;margin-bottom:10px;color:var(--gold-light);}
+  .links-card a{display:block;font-size:0.85rem;margin-bottom:6px;}
+
+  .editor-status{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:0.9rem;color:var(--text-dim);}
+  .editor-status.ready{border-color:rgba(37,211,102,0.4);}
+  .editor-status b{color:var(--gold-light);}
+
+  .group{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:24px 26px;margin-bottom:22px;box-shadow:var(--neon-box-soft);}
+  .group h2{font-size:1.1rem;margin-bottom:18px;color:var(--gold-light);text-shadow:0 0 6px rgba(255,20,254,0.25);}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;}
+  .field textarea, .field input[type=text]{
+    width:100%;padding:11px 14px;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);
+    color:var(--text);font-family:inherit;font-size:0.92rem;resize:vertical;
+  }
+  .field textarea:focus, .field input:focus{outline:none;border-color:var(--gold);}
+  .field.changed textarea, .field.changed input[type=text]{border-color:var(--wa-green);}
+
+  .img-field{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .img-field .thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:var(--bg-alt);flex-shrink:0;}
+  .img-field .meta{flex:1;min-width:180px;}
+  .img-field .meta label{display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;}
+  .img-field input[type=file]{font-size:0.8rem;color:var(--text-dim);max-width:220px;}
+  .img-field.changed .thumb{border-color:var(--wa-green);}
+
+  .publish-bar{position:sticky;bottom:0;background:rgba(11,11,15,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:18px 0;margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+  .publish-bar .btn{padding:13px 26px;border-radius:999px;border:none;cursor:pointer;font-weight:700;font-size:0.95rem;color:#fff;}
+  .btn-publish{background:linear-gradient(135deg,var(--wa-green),var(--wa-green-dark));}
+  .btn-preview{background:transparent;border:1px solid var(--border) !important;color:var(--text);}
+  .changed-count{color:var(--text-dim);font-size:0.85rem;}
+  .changed-count b{color:var(--gold-light);}
+
+  .note{background:rgba(255,20,254,0.06);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:0.85rem;color:var(--text-dim);}
+  .note b{color:var(--gold-light);}
+
+  /* Stats period breakdown */
+  .stats-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:24px 26px;margin-bottom:24px;box-shadow:var(--neon-box-soft);}
+  .stats-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+  .stats-card-head h2{font-size:1.1rem;color:var(--gold-light);text-shadow:0 0 6px rgba(255,20,254,0.25);}
+  .stats-view-toggle{display:flex;gap:8px;}
+  .stats-view-btn{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:0.82rem;font-family:inherit;}
+  .stats-view-btn:hover{color:var(--gold-light);border-color:var(--gold);}
+  .stats-view-btn.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#fff;border-color:transparent;}
+  .stats-export-btn{background:transparent;border:1px solid rgba(37,211,102,0.5);color:var(--wa-green);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:0.82rem;font-family:inherit;}
+  .stats-export-btn:hover{background:rgba(37,211,102,0.1);}
+  .stats-table-wrap{overflow-x:auto;}
+  table.stats-table{width:100%;border-collapse:collapse;font-size:0.82rem;white-space:nowrap;}
+  table.stats-table th, table.stats-table td{padding:9px 12px;text-align:center;border-bottom:1px solid var(--border);}
+  table.stats-table th{color:var(--text-dim);font-weight:600;font-size:0.78rem;}
+  table.stats-table th:first-child, table.stats-table td:first-child{text-align:right;color:var(--text);font-weight:600;}
+  table.stats-table td{color:var(--text-dim);}
+  table.stats-table tr:last-child td{border-bottom:none;}
+  table.stats-table td b{color:var(--gold-light);}
+  table.stats-table .wa-col{background:rgba(37,211,102,0.10);color:var(--wa-green);font-weight:700;}
+  table.stats-table th.wa-col{border-bottom:2px solid var(--wa-green);}
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-dim);margin-bottom:8px;}
+  .chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle;}
+  .stats-chart{width:100%;height:220px;display:block;}
+
+  /* Analyst insights log */
+  .insight-entry{border-inline-start:3px solid var(--gold);padding:2px 16px 2px 0;}
+  .insight-date{color:var(--text-dim);font-size:0.75rem;margin-bottom:4px;}
+  .insight-title{color:var(--gold-light);font-weight:700;font-size:0.95rem;margin-bottom:6px;}
+  .insight-body{color:var(--text);font-size:0.88rem;line-height:1.7;}
+  .insight-body b{color:var(--gold-light);}
+
+  /* Reels manager */
+  .reel-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
+  .reel-row.changed{border-color:var(--wa-green);}
+  .reel-row .thumb{width:64px;height:100px;border-radius:8px;object-fit:cover;border:1px solid var(--border);background:var(--bg-alt);flex-shrink:0;}
+  .reel-row .meta{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;}
+  .reel-row .meta label{font-size:0.8rem;color:var(--text-dim);}
+  .reel-row input[type=text]{width:100%;padding:9px 12px;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.85rem;}
+  .reel-row input[type=text]:focus{outline:none;border-color:var(--gold);}
+  .reel-row input[type=file]{font-size:0.78rem;color:var(--text-dim);}
+  .reel-row .del-btn{background:transparent;border:1px solid rgba(255,107,107,0.5);color:#ff6b6b;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:0.8rem;flex-shrink:0;}
+  .reel-row .del-btn:hover{background:rgba(255,107,107,0.1);}
+  .reel-row .new-badge{background:var(--wa-green);color:#fff;font-size:0.7rem;padding:2px 8px;border-radius:999px;margin-inline-start:6px;}
+  .add-reel-btn{background:transparent;border:1px dashed var(--border);color:var(--gold-light);padding:12px;border-radius:10px;cursor:pointer;width:100%;font-size:0.9rem;font-weight:600;}
+  .add-reel-btn:hover{border-color:var(--gold);box-shadow:var(--neon-box-soft);}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-box">
+    <h1>פאנל ניהול</h1>
+    <p>Bucharest365 — הזינו סיסמה כדי להמשיך</p>
+    <input type="password" id="pw-input" placeholder="••••••••" inputmode="numeric" autofocus>
+    <button onclick="tryLogin()">כניסה</button>
+    <div id="login-error">סיסמה שגויה, נסו שוב</div>
+  </div>
+</div>
+
+<div id="dashboard">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>פאנל ניהול — Bucharest365</h1>
+        <div class="sub">ניהול תוכן, תמונות וסטטיסטיקות לדף הנחיתה</div>
+      </div>
+      <button class="logout-btn" onclick="logout()">התנתקות</button>
+    </header>
+
+    <div style="color:var(--text-dim);font-size:0.8rem;margin:-10px 0 14px;">הכרטיסים למטה מציגים נתונים מאז השעה 12:00 האחרונה ומתאפסים אוטומטית מדי יום ב-12:00. "יום" בטבלה למטה מוגדר באותו אופן - מ-12:00 ועד 12:00 למחרת - כך שהמספרים תמיד יתאימו לכרטיסים. הטבלה וה-CSV שומרים היסטוריה מלאה של כל הנתונים, ללא מחיקה.</div>
+    <div class="cards-row" id="stats-cards">
+      <!-- stat cards injected by loadStats() -->
+      <div class="links-card">
+        <h3>קישורים מהירים</h3>
+        <a href="index.html" target="_blank">🌐 האתר החי</a>
+        <a href="faq.html" target="_blank">❓ דף שאלות ותשובות</a>
+        <a href="review.html" target="_blank">✍️ דף שליחת ביקורת (לשליחה ללקוחות)</a>
+        <a href="https://github.com/YMCREATE2025/bucharest-365-landing" target="_blank">🗂️ הריפו בגיטהאב</a>
+        <a href="https://wa.me/972544709642" target="_blank">💬 וואטסאפ</a>
+      </div>
+    </div>
+    <div style="text-align:left;margin:-16px 0 24px;">
+      <button class="logout-btn" onclick="loadStats()" style="font-size:0.8rem;padding:7px 14px;">🔄 רענון סטטיסטיקות</button>
+    </div>
+
+    <div class="stats-card" id="insights-card">
+      <div class="stats-card-head">
+        <h2>מתי הכי מתעניינים</h2>
+      </div>
+      <div id="insights-text" style="font-size:0.92rem;color:var(--text);line-height:2.1;"></div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2>תובנות והמלצות</h2>
+        <span style="font-size:0.75rem;color:var(--text-dim);">ניתוח שוטף של הגלישה והלחיצות באתר, מתעדכן מדי פעם</span>
+      </div>
+      <div id="analyst-insights-list" style="display:flex;flex-direction:column;gap:20px;">
+
+        <div class="insight-entry">
+          <div class="insight-date">21.08.2026</div>
+          <div class="insight-title">🎉 עניין ענק בחבילות מסיבות רווקים - אבל לא דרך הכפתור הכללי</div>
+          <div class="insight-body">מתוך 542 כניסות לאתר, <b>114 לחיצות</b> (כ-21%) היו על "עוד פרטים" בתוך סקשן חבילות מסיבות הרווקים - שיעור מעורבות גבוה מאוד. לעומת זאת, הכפתור הכללי "מסיבת רווקים" (מחוץ לסקשן החבילות) קיבל <b>לחיצה אחת בלבד</b>. המסקנה: המבקרים מגיעים ישר לסקשן החבילות ומתעניינים שם בפרטים, לא דרך כפתור נפרד. כדאי לשקול להוסיף כפתור וואטסאפ ישיר בתוך/מיד אחרי כל כרטיס חבילה (ולא להסתמך רק על הכפתור הכללי), כדי להמיר את העניין הזה ללידים בפועל.</div>
+        </div>
+
+        <div class="insight-entry">
+          <div class="insight-date">21.08.2026</div>
+          <div class="insight-title">📸 אינסטגרם מקבל יותר לחיצות מוואטסאפ</div>
+          <div class="insight-body">בסך הכל: <b>49 לחיצות</b> על כפתורי אינסטגרם מול <b>30 לחיצות</b> על כפתורי וואטסאפ. כלומר יותר מבקרים "בורחים" להסתכל באינסטגרם מאשר פותחים שיחה בוואטסאפ - שזה ערוץ ה-conversion האמיתי. כפתורי האינסטגרם כבר נפתחים בטאב חדש כך שלא מאבדים את המבקר לגמרי, אבל שווה לבדוק אם כפתור האינסטגרם בולט מדי ביחס לוואטסאפ במקומות מסוימים באתר (למשל בהדר), ולשקול לצמצם את הבולטות שלו לטובת קריאה לפעולה ברורה יותר לוואטסאפ.</div>
+        </div>
+
+        <div class="insight-entry">
+          <div class="insight-date">21.08.2026</div>
+          <div class="insight-title">💬 מאיפה מגיעות לחיצות הוואטסאפ (מאז שהתחלנו למדוד מיקום)</div>
+          <div class="insight-body">הכפתור החזק ביותר הוא זה שב<b>הירו</b> (למעלה בדף, 6 לחיצות), אחריו <b>ההדר</b> (4 לחיצות) וסקשן <b>"עלינו"/סטטיסטיקות</b> (2 לחיצות). לעומת זאת, הכפתורים בסקשן מסיבות הרווקים, בהערת "מגיעים בקבוצה" ובפרטי יצירת הקשר עדיין לא צברו לחיצות מדודות - יכול להיות שזה בגלל שמעט זמן עבר מאז ההטמעה, נמשיך לעקוב ונעדכן כשיצטברו יותר נתונים.</div>
+        </div>
+
+        <div class="insight-entry">
+          <div class="insight-date">21.08.2026</div>
+          <div class="insight-title">⏰ מתי הכי כדאי להיות זמינים</div>
+          <div class="insight-body">בעקביות לאורך שבוע, חודש ושנה אחרונים - יום <b>שבת</b> הוא יום השיא, עם ריכוז לחיצות בשעות <b>00:00-01:00</b> ו-<b>20:00-21:00</b>. כדאי לוודא זמינות גבוהה לוואטסאפ בחלונות האלה, ואם מתוכננת פעילות פרסום/סטורי באינסטגרם - לתזמן אותה כך שתוביל לקראת השעות האלה ביום שבת.</div>
+        </div>
+
+        <div class="insight-entry">
+          <div class="insight-date">21.08.2026</div>
+          <div class="insight-title">🔍 מוכנות לגילוי בגוגל ו-AI</div>
+          <div class="insight-body">השלמנו תשתית SEO/GEO בסיסית: robots.txt, sitemap.xml, תגיות canonical (ותוקן canonical שגוי בדף השאלות שהצביע לכתובת ישנה), נתוני Schema.org (LocalBusiness) בעמוד הבית, ודחיסת תמונות כבדות שהאטו את הטעינה. האתר אומת ב-Google Search Console. עדיין לא מופיע בתוצאות חיפוש בפועל - זה תקין וצפוי לאתר חדש, בדרך כלל לוקח שבועות. ההמלצה המשמעותית ביותר שעדיין פתוחה: <b>אין קישור לאתר בביו של האינסטגרם</b> (@bucha_rest365, 896 עוקבים) - זו ככל הנראה הפעולה הכי משתלמת וזמינה כרגע לשיפור הדירוג.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2 id="visits-chart-title">כניסות ב-14 הימים האחרונים</h2>
+        <div class="stats-view-toggle">
+          <button class="stats-view-btn visits-view-btn active" data-view="day" onclick="setVisitsChartView('day')">יומי</button>
+          <button class="stats-view-btn visits-view-btn" data-view="week" onclick="setVisitsChartView('week')">שבועי</button>
+          <button class="stats-view-btn visits-view-btn" data-view="month" onclick="setVisitsChartView('month')">חודשי</button>
+          <button class="stats-view-btn visits-view-btn" data-view="year" onclick="setVisitsChartView('year')">שנתי</button>
+        </div>
+      </div>
+      <canvas id="visits-trend-chart" class="stats-chart" style="height:260px;"></canvas>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2>פירוט סטטיסטיקות לפי תקופה</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div class="stats-view-toggle">
+            <button class="stats-view-btn" data-view="day" onclick="setStatsView('day')">יומי</button>
+            <button class="stats-view-btn" data-view="week" onclick="setStatsView('week')">שבועי</button>
+            <button class="stats-view-btn" data-view="month" onclick="setStatsView('month')">חודשי</button>
+            <button class="stats-view-btn" data-view="year" onclick="setStatsView('year')">שנתי</button>
+          </div>
+          <button class="stats-export-btn" onclick="exportEventsCSV()">⬇️ ייצוא נתונים ל-CSV</button>
+        </div>
+      </div>
+      <div class="stats-table-wrap">
+        <table class="stats-table" id="stats-period-table"></table>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="chart-legend">
+          <span><i style="background:var(--gold-light);"></i>סה"כ אירועים</span>
+          <span><i style="background:var(--wa-green);"></i>לחיצות וואטסאפ</span>
+          <span><i style="background:#FFA94D;"></i>התעניינות רווקים/חבילות</span>
+        </div>
+        <canvas id="stats-period-chart" class="stats-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2>שעות השיא - פעילות באתר</h2>
+      </div>
+      <div style="color:var(--text-dim);font-size:0.8rem;margin-bottom:14px;">מבוסס על כל ההיסטוריה שנאספה (שעון ישראל), ולא רק על התקופה שנבחרה בטבלה למעלה - כדי שתמיד תדעו מתי הכי משתלם להיות זמינים.</div>
+      <div id="hourly-summary" style="font-size:0.88rem;color:var(--text);margin-bottom:16px;"></div>
+      <div class="chart-legend">
+        <span><i style="background:var(--gold-light);"></i>סה"כ תנועה</span>
+        <span><i style="background:var(--wa-green);"></i>פניות וואטסאפ</span>
+        <span><i style="background:#FFA94D;"></i>התעניינות רווקים/חבילות</span>
+      </div>
+      <canvas id="hourly-chart" class="stats-chart"></canvas>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2>ימי השיא בשבוע</h2>
+      </div>
+      <div style="color:var(--text-dim);font-size:0.8rem;margin-bottom:14px;">מבוסס על כל ההיסטוריה שנאספה (שעון ישראל), ולא רק על התקופה שנבחרה בטבלה למעלה.</div>
+      <div id="weekday-summary" style="font-size:0.88rem;color:var(--text);margin-bottom:16px;"></div>
+      <div class="chart-legend">
+        <span><i style="background:var(--gold-light);"></i>סה"כ תנועה</span>
+        <span><i style="background:var(--wa-green);"></i>פניות וואטסאפ</span>
+        <span><i style="background:#FFA94D;"></i>התעניינות רווקים/חבילות</span>
+      </div>
+      <canvas id="weekday-chart" class="stats-chart"></canvas>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-card-head">
+        <h2>לחיצות WhatsApp לפי מיקום הכפתור</h2>
+      </div>
+      <div id="wa-breakdown"></div>
+    </div>
+
+    <div class="note">
+      <b>איך זה עובד:</b> הפאנל טוען את התוכן החי של האתר. עורכים טקסטים ומחליפים תמונות כאן, ובסוף לוחצים "הורדת קבצים לפרסום". זה מוריד את קובץ ה-index.html המעודכן ואת התמונות שהוחלפו. שולחים לי (בצ'אט) את הקבצים האלה ואני מעלה אותם לאתר החי בתוך דקה.
+    </div>
+
+    <div class="editor-status" id="editor-status">טוען את תוכן האתר…</div>
+
+    <div id="editor-groups"></div>
+  </div>
+
+  <div class="publish-bar">
+    <div class="wrap" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%;padding:0;">
+      <div class="changed-count">שינויים ממתינים: <b id="changed-count">0</b></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-preview" onclick="previewChanges()">תצוגה מקדימה</button>
+        <button class="btn btn-publish" onclick="exportAll()">הורדת קבצים לפרסום</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSWORD = '5546677';
+const SESSION_KEY = 'b365_admin_ok';
+
+function tryLogin(){
+  const val = document.getElementById('pw-input').value;
+  if(val === PASSWORD){
+    sessionStorage.setItem(SESSION_KEY, '1');
+    showDashboard();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
+
+function logout(){
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+function showDashboard(){
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  loadStats();
+  loadContent();
+}
+
+if(sessionStorage.getItem(SESSION_KEY) === '1'){ showDashboard(); }
+
+/* ---------- Stats ---------- */
+const STAT_COUNTERS = [
+  {key:'index-visits', label:'כניסות לדף הבית', icon:'👀'},
+  {key:'whatsapp-clicks', label:'לחיצות על כפתורי WhatsApp', icon:'💬'},
+  {key:'instagram-clicks', label:'לחיצות על כפתורי אינסטגרם', icon:'📸'},
+  {key:'bachelor-party-clicks', label:'לחיצות על כפתור מסיבת רווקים', icon:'🎉'},
+  {key:'bachelor-details-clicks', label:'לחיצות על "עוד פרטים" בחבילות', icon:'📋'},
+  {key:'contact-form-submits', label:'שליחות טופס "בואו נדבר"', icon:'📝'},
+  {key:'faq-visits', label:'כניסות לדף שאלות ותשובות', icon:'❓'},
+  {key:'limos-visits', label:'כניסות לדף לימוזינות', icon:'🚘'},
+  {key:'vip-visits', label:'כניסות לדף VIP', icon:'⭐'},
+  {key:'bachelor-visits', label:'כניסות לדף מסיבות רווקים', icon:'🥂'},
+  {key:'nightlife-visits', label:'כניסות לדף אטרקציות', icon:'🌃'},
+  {key:'clubs-visits', label:'כניסות לדף מועדונים', icon:'🍾'},
+  {key:'tips-visits', label:'כניסות לדף המלצות 365', icon:'💡'},
+  {key:'reel-clicks', label:'לחיצות על רילים', icon:'🎬'},
+];
+
+const EVENTS_URL = 'https://script.google.com/macros/s/AKfycbxAptTpK02ZP1d8JRj8uDIzTxZ0mEqD_nK0q5zzy15ikGIaKCWorVTjbtJIa-bDEgpZ/exec';
+let allEvents = []; // {ts: Date, name: string}
+let statsView = 'day'; // 'day' | 'month' | 'year'
+
+async function loadStats(){
+  const container = document.getElementById('stats-cards');
+  const linksCard = container.querySelector('.links-card');
+
+  // render placeholders first
+  container.querySelectorAll('.stat-card').forEach(c=>c.remove());
+  STAT_COUNTERS.forEach(c=>{
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+    card.id = 'stat-' + c.key;
+    card.innerHTML = '<div class="num">...</div><div class="lbl">' + c.icon + ' ' + c.label + '</div>';
+    container.insertBefore(card, linksCard);
+  });
+
+  // Google Apps Script web apps can be slow to respond on a cold start
+  // (sometimes well over 10s on the very first request). A single fetch
+  // attempt was observed to occasionally fail on cold start even though an
+  // immediate retry succeeds in ~2s, so we retry once automatically before
+  // giving up and showing an explicit error - instead of silently rendering
+  // "0" / "no data", which used to be indistinguishable from genuinely-zero
+  // traffic.
+  async function fetchEventsOnce(timeoutMs){
+    const controller = new AbortController();
+    const timeout = setTimeout(()=> controller.abort(), timeoutMs);
+    try{
+      const r = await fetch(EVENTS_URL, {signal: controller.signal, cache:'no-store'});
+      if(!r.ok) throw new Error('bad response');
+      return await r.json();
+    }finally{
+      clearTimeout(timeout);
+    }
+  }
+
+  let fetchFailed = false;
+  try{
+    let data;
+    try{
+      data = await fetchEventsOnce(15000);
+    }catch(firstErr){
+      data = await fetchEventsOnce(20000); // one automatic retry
+    }
+    allEvents = (data.events || []).map(e=> ({ts: new Date(e.ts), name: e.name, location: e.location || ''}));
+  }catch(e){
+    allEvents = [];
+    fetchFailed = true;
+  }
+
+  const periodStart = getStatsResetPeriod();
+  const cardEvents = allEvents.filter(e=> e.ts >= periodStart);
+
+  STAT_COUNTERS.forEach(c=>{
+    const numEl = document.querySelector('#stat-' + c.key + ' .num');
+    if(!numEl) return;
+    if(fetchFailed){
+      numEl.textContent = '–';
+    } else {
+      const count = cardEvents.filter(e=> e.name === c.key).length;
+      numEl.textContent = count.toLocaleString('he-IL');
+    }
+  });
+
+  renderPeriodTable(fetchFailed);
+  renderWhatsappBreakdown(fetchFailed);
+  renderHourlyChart(fetchFailed);
+  renderWeekdayChart(fetchFailed);
+  renderInsights(fetchFailed);
+  renderVisitsTrendChart(fetchFailed);
+}
+
+/* ---------- Site visits trend (line/area chart, with hover tooltip) ---------- */
+function drawLineChart(canvasId, categories, data, opts){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  opts = opts || {};
+  const dpr = window.devicePixelRatio || 1;
+  const cssWidth = canvas.parentElement.clientWidth || 600;
+  const cssHeight = opts.height || 260;
+  canvas.width = Math.round(cssWidth * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  canvas.style.height = cssHeight + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  if(!categories.length){
+    ctx.clearRect(0, 0, cssWidth, cssHeight);
+    ctx.fillStyle = 'rgba(168,165,173,0.7)';
+    ctx.font = '12px "Noto Sans Hebrew", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('אין נתונים עדיין', cssWidth / 2, cssHeight / 2);
+    canvas._chartState = null;
+    return;
+  }
+
+  const padding = {top:16, right:12, bottom:32, left:34};
+  const chartW = cssWidth - padding.left - padding.right;
+  const chartH = cssHeight - padding.top - padding.bottom;
+  const maxVal = Math.max(1, ...data);
+  const n = categories.length;
+  const stepX = n > 1 ? chartW / (n - 1) : 0;
+  const color = opts.color || '#FF14FE';
+  const fillColor = opts.fillColor || 'rgba(255,20,254,0.14)';
+
+  const points = data.map((v,i)=> ({
+    x: padding.left + (n > 1 ? i * stepX : chartW / 2),
+    y: padding.top + chartH - (maxVal ? (v / maxVal) * chartH : 0)
+  }));
+
+  const tooltipLabels = opts.tooltipLabels || categories;
+  canvas._chartState = {cssWidth, cssHeight, padding, chartW, chartH, maxVal, points, categories, tooltipLabels, data, color, fillColor};
+  paintLineChart(canvas, null);
+  setupChartHover(canvas);
+}
+
+// Repaints a line chart from its stored state, optionally highlighting one
+// point with a vertical guide line + enlarged dot (used for hover).
+function paintLineChart(canvas, hoverIndex){
+  const s = canvas._chartState;
+  if(!s) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, s.cssWidth, s.cssHeight);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillStyle = 'rgba(168,165,173,0.85)';
+  ctx.font = '10px "Noto Sans Hebrew", sans-serif';
+  ctx.textAlign = 'left';
+  const ySteps = 4;
+  for(let i=0;i<=ySteps;i++){
+    const v = Math.round(s.maxVal * i / ySteps);
+    const y = s.padding.top + s.chartH - (s.chartH * i / ySteps);
+    ctx.beginPath();
+    ctx.moveTo(s.padding.left, y);
+    ctx.lineTo(s.padding.left + s.chartW, y);
+    ctx.stroke();
+    ctx.fillText(String(v), 2, y + 3);
+  }
+
+  // area fill under the line
+  ctx.beginPath();
+  ctx.moveTo(s.points[0].x, s.padding.top + s.chartH);
+  s.points.forEach(p=> ctx.lineTo(p.x, p.y));
+  ctx.lineTo(s.points[s.points.length - 1].x, s.padding.top + s.chartH);
+  ctx.closePath();
+  ctx.fillStyle = s.fillColor;
+  ctx.fill();
+
+  // line
+  ctx.beginPath();
+  s.points.forEach((p,i)=> i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.strokeStyle = s.color;
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // vertical guide line at the hovered point
+  if(hoverIndex !== null && hoverIndex >= 0 && hoverIndex < s.points.length){
+    const hp = s.points[hoverIndex];
+    ctx.beginPath();
+    ctx.moveTo(hp.x, s.padding.top);
+    ctx.lineTo(hp.x, s.padding.top + s.chartH);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // point markers (hovered point drawn larger with a white ring)
+  s.points.forEach((p,i)=>{
+    const isHover = i === hoverIndex;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, isHover ? 5 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.fill();
+    if(isHover){
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.stroke();
+    }
+  });
+
+  // x-axis labels
+  const rotateLabels = s.categories.length > 10;
+  s.categories.forEach((cat, i)=>{
+    const p = s.points[i];
+    ctx.save();
+    ctx.fillStyle = 'rgba(168,165,173,0.9)';
+    ctx.font = '10px "Noto Sans Hebrew", sans-serif';
+    const labelY = s.padding.top + s.chartH + 14;
+    if(rotateLabels){
+      ctx.translate(p.x, labelY);
+      ctx.rotate(-Math.PI / 4);
+      ctx.textAlign = 'right';
+      ctx.fillText(cat, 0, 0);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillText(cat, p.x, labelY);
+    }
+    ctx.restore();
+  });
+}
+
+function getChartTooltipEl(){
+  let el = document.getElementById('chart-tooltip');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'chart-tooltip';
+    el.style.cssText = 'position:fixed;pointer-events:none;background:#1a1a22;border:1px solid var(--border);color:#fff;padding:8px 14px;border-radius:10px;font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.5);z-index:9999;display:none;text-align:center;transform:translateX(-50%);white-space:nowrap;';
+    el.innerHTML = '<div id="chart-tooltip-value" style="font-weight:800;font-size:1.1rem;line-height:1.2;color:var(--gold-light);"></div><div id="chart-tooltip-label" style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;"></div>';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+// Attaches mouse/touch hover handling to a chart canvas exactly once; safe
+// to call on every redraw since it no-ops if already bound.
+function setupChartHover(canvas){
+  if(canvas._hoverBound) return;
+  canvas._hoverBound = true;
+  const tooltip = getChartTooltipEl();
+
+  function handleMove(clientX, clientY){
+    const s = canvas._chartState;
+    if(!s) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = rect.width / s.cssWidth || 1;
+    const x = (clientX - rect.left) / scaleX;
+    let nearest = 0, minDist = Infinity;
+    s.points.forEach((p,i)=>{
+      const d = Math.abs(p.x - x);
+      if(d < minDist){ minDist = d; nearest = i; }
+    });
+    paintLineChart(canvas, nearest);
+    const hp = s.points[nearest];
+    document.getElementById('chart-tooltip-value').textContent = s.data[nearest].toLocaleString('he-IL');
+    document.getElementById('chart-tooltip-label').textContent = s.tooltipLabels[nearest];
+    tooltip.style.display = 'block';
+    const scaleY = rect.height / s.cssHeight || 1;
+    tooltip.style.left = (rect.left + hp.x * scaleX) + 'px';
+    tooltip.style.top = (rect.top + hp.y * scaleY - 58) + 'px';
+  }
+
+  canvas.addEventListener('mousemove', e=> handleMove(e.clientX, e.clientY));
+  canvas.addEventListener('mouseleave', ()=>{
+    paintLineChart(canvas, null);
+    tooltip.style.display = 'none';
+  });
+  canvas.addEventListener('touchmove', e=>{
+    if(e.touches.length){ handleMove(e.touches[0].clientX, e.touches[0].clientY); e.preventDefault(); }
+  }, {passive:false});
+  canvas.addEventListener('touchend', ()=>{
+    paintLineChart(canvas, null);
+    tooltip.style.display = 'none';
+  });
+}
+
+// Builds a gapless list of period keys ending at "now", so periods with
+// zero visits still show up as a flat 0 segment instead of a gap.
+function generateRecentPeriodKeys(view, n){
+  const now = new Date();
+  const keys = [];
+  if(view === 'day'){
+    for(let i=n-1;i>=0;i--) keys.push(periodKey(new Date(now.getTime() - i*24*60*60*1000), 'day'));
+  } else if(view === 'week'){
+    for(let i=n-1;i>=0;i--) keys.push(periodKey(new Date(now.getTime() - i*7*24*60*60*1000), 'week'));
+  } else if(view === 'month'){
+    const {y, mo} = israelDateParts(now);
+    for(let i=n-1;i>=0;i--){
+      let mIdx = mo - 1 - i, yy = y;
+      while(mIdx < 0){ mIdx += 12; yy -= 1; }
+      keys.push(yy + '-' + String(mIdx + 1).padStart(2,'0'));
+    }
+  } else {
+    const {y} = israelDateParts(now);
+    for(let i=n-1;i>=0;i--) keys.push(String(y - i));
+  }
+  return [...new Set(keys)];
+}
+
+const VISITS_CHART_LIMITS = {day:14, week:8, month:6, year:5};
+const VISITS_CHART_TITLES = {
+  day: n => 'כניסות ב-' + n + ' הימים האחרונים',
+  week: n => 'כניסות ב-' + n + ' השבועות האחרונים',
+  month: n => 'כניסות ב-' + n + ' החודשים האחרונים',
+  year: n => 'כניסות ב-' + n + ' השנים האחרונות'
+};
+let visitsChartView = 'day';
+
+// Weekday name (e.g. "שישי") for a 'day' view period key ("YYYY-MM-DD"),
+// consistent with the same business-day date the key was built from.
+function weekdayNameFromDayKey(key){
+  const parts = key.split('-');
+  const y = parseInt(parts[0],10), mo = parseInt(parts[1],10), d = parseInt(parts[2],10);
+  const wIdx = new Date(Date.UTC(y, mo-1, d)).getUTCDay();
+  return WEEKDAY_NAMES[wIdx];
+}
+
+function setVisitsChartView(view){
+  visitsChartView = view;
+  document.querySelectorAll('.visits-view-btn').forEach(b=> b.classList.toggle('active', b.dataset.view === view));
+  renderVisitsTrendChart();
+}
+
+function renderVisitsTrendChart(fetchFailed){
+  const titleEl = document.getElementById('visits-chart-title');
+  if(fetchFailed){
+    clearCanvas('visits-trend-chart');
+    if(titleEl) titleEl.textContent = 'כניסות לאתר';
+    return;
+  }
+  const grouped = {};
+  allEvents.forEach(e=>{
+    if(e.name !== 'index-visits') return;
+    const key = periodKey(e.ts, visitsChartView);
+    grouped[key] = (grouped[key] || 0) + 1;
+  });
+  const limit = VISITS_CHART_LIMITS[visitsChartView] || 14;
+  const periodsAsc = generateRecentPeriodKeys(visitsChartView, limit);
+  const categories = periodsAsc.map(k=> periodLabel(k, visitsChartView));
+  const data = periodsAsc.map(k=> grouped[k] || 0);
+  const tooltipLabels = visitsChartView === 'day'
+    ? periodsAsc.map((k,i)=> categories[i] + ' - יום ' + weekdayNameFromDayKey(k))
+    : categories;
+
+  if(titleEl) titleEl.textContent = VISITS_CHART_TITLES[visitsChartView](periodsAsc.length);
+
+  drawLineChart('visits-trend-chart', categories, data, {height:260, color:'#FF14FE', fillColor:'rgba(255,20,254,0.14)', tooltipLabels});
+}
+
+/* ---------- Quick insights: "when are people most interested" ---------- */
+// Combines WhatsApp clicks + bachelor-party "more details" clicks (the two
+// strongest buying-interest signals) into one rolling-window insight per
+// period (last 7 / 30 / 365 days), showing the single best weekday and the
+// top 2 hours of day (Israel time) for that combined signal.
+function computeInterestInsight(days){
+  const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const events = allEvents.filter(e=> e.ts >= cutoff && (e.name === 'whatsapp-clicks' || e.name === 'bachelor-details-clicks'));
+  if(events.length === 0) return null;
+
+  const wCounts = new Array(7).fill(0);
+  const hCounts = new Array(24).fill(0);
+  events.forEach(e=>{
+    wCounts[israelWeekdayIndex(e.ts)] += 1;
+    hCounts[israelHour(e.ts)] += 1;
+  });
+
+  let bestWeekday = 0;
+  wCounts.forEach((v,i)=>{ if(v > wCounts[bestWeekday]) bestWeekday = i; });
+
+  const topHours = hCounts.map((v,h)=>({h, v})).filter(x=> x.v > 0).sort((a,b)=> b.v - a.v).slice(0, 2).sort((a,b)=> a.h - b.h);
+
+  return {count: events.length, weekday: bestWeekday, topHours};
+}
+
+function formatInsightSentence(prefix, insight){
+  if(!insight) return prefix + ' אין עדיין מספיק נתונים.';
+  const hoursText = insight.topHours.map(x=> hourRangeLabel(x.h)).join(' ו-');
+  return prefix + ' הכי הרבה פניות וואטסאפ והתעניינות במסיבות רווקים (לחיצה על "עוד פרטים") זה ביום <b style="color:var(--gold-light);">' +
+    WEEKDAY_NAMES[insight.weekday] + '</b> בשעות <b style="color:var(--gold-light);">' + hoursText + '</b>.';
+}
+
+function renderInsights(fetchFailed){
+  const el = document.getElementById('insights-text');
+  if(!el) return;
+  if(fetchFailed){
+    el.innerHTML = '<span style="color:#ff6b6b;">שגיאה בטעינת הנתונים מהשרת.</span>';
+    return;
+  }
+  if(allEvents.length === 0){
+    el.textContent = 'אין עדיין מספיק נתונים.';
+    return;
+  }
+  const week = computeInterestInsight(7);
+  const month = computeInterestInsight(30);
+  const year = computeInterestInsight(365);
+  el.innerHTML =
+    '<div>' + formatInsightSentence('בשבוע האחרון', week) + '</div>' +
+    '<div>' + formatInsightSentence('בחודש האחרון', month) + '</div>' +
+    '<div>' + formatInsightSentence('בשנה האחרונה', year) + '</div>';
+}
+
+/* ---------- Charts (plain canvas, no external libs) ---------- */
+function clearCanvas(id){
+  const canvas = document.getElementById(id);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawBarChart(canvasId, categories, series, opts){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  opts = opts || {};
+  const dpr = window.devicePixelRatio || 1;
+  const cssWidth = canvas.parentElement.clientWidth || 600;
+  const cssHeight = opts.height || 220;
+  canvas.width = Math.round(cssWidth * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  canvas.style.height = cssHeight + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+  if(!categories.length){
+    ctx.fillStyle = 'rgba(168,165,173,0.7)';
+    ctx.font = '12px "Noto Sans Hebrew", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('אין נתונים עדיין', cssWidth / 2, cssHeight / 2);
+    return;
+  }
+
+  const padding = {top:14, right:10, bottom:32, left:34};
+  const chartW = cssWidth - padding.left - padding.right;
+  const chartH = cssHeight - padding.top - padding.bottom;
+  const maxVal = Math.max(1, ...series.flatMap(s=> s.data));
+  const n = categories.length;
+  const groupW = chartW / n;
+  const barGap = 2;
+  const barW = Math.max(1.5, (groupW - barGap * (series.length + 1)) / series.length);
+
+  // gridlines + y-axis labels
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillStyle = 'rgba(168,165,173,0.85)';
+  ctx.font = '10px "Noto Sans Hebrew", sans-serif';
+  ctx.textAlign = 'left';
+  const ySteps = 4;
+  for(let i=0;i<=ySteps;i++){
+    const v = Math.round(maxVal * i / ySteps);
+    const y = padding.top + chartH - (chartH * i / ySteps);
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(padding.left + chartW, y);
+    ctx.stroke();
+    ctx.fillText(String(v), 2, y + 3);
+  }
+
+  // bars
+  const rotateLabels = n > 10;
+  categories.forEach((cat, i)=>{
+    series.forEach((s, si)=>{
+      const val = s.data[i] || 0;
+      const barH = maxVal ? (val / maxVal) * chartH : 0;
+      const x = padding.left + i * groupW + barGap + si * (barW + barGap);
+      const y = padding.top + chartH - barH;
+      ctx.fillStyle = s.color;
+      ctx.fillRect(x, y, barW, Math.max(barH, val > 0 ? 1 : 0));
+    });
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(168,165,173,0.9)';
+    ctx.font = '10px "Noto Sans Hebrew", sans-serif';
+    const labelX = padding.left + i * groupW + groupW / 2;
+    const labelY = padding.top + chartH + 14;
+    if(rotateLabels){
+      ctx.translate(labelX, labelY);
+      ctx.rotate(-Math.PI / 4);
+      ctx.textAlign = 'right';
+      ctx.fillText(cat, 0, 0);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillText(cat, labelX, labelY);
+    }
+    ctx.restore();
+  });
+}
+
+function renderPeriodChartFromGrouped(grouped, periodsAsc, view){
+  const categories = periodsAsc.map(k=> periodLabel(k, view));
+  const totals = periodsAsc.map(k=> Object.values(grouped[k]).reduce((a,b)=> a + b, 0));
+  const wa = periodsAsc.map(k=> grouped[k]['whatsapp-clicks'] || 0);
+  const bachelor = periodsAsc.map(k=> (grouped[k]['bachelor-party-clicks'] || 0) + (grouped[k]['bachelor-details-clicks'] || 0));
+  drawBarChart('stats-period-chart', categories, [
+    {data: totals, color:'#FFA9FE'},
+    {data: wa, color:'#25D366'},
+    {data: bachelor, color:'#FFA94D'}
+  ], {height:220});
+}
+
+// Israel-local hour-of-day (0-23) for a given Date, regardless of the
+// viewing browser's own timezone.
+function israelHour(date){
+  const fmt = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Jerusalem', hour:'2-digit', hour12:false});
+  const parts = {};
+  fmt.formatToParts(date).forEach(p=>{ if(p.type !== 'literal') parts[p.type] = p.value; });
+  let h = parseInt(parts.hour, 10);
+  if(h === 24) h = 0;
+  return h;
+}
+
+function computeHourlyStats(){
+  const totals = new Array(24).fill(0);
+  const wa = new Array(24).fill(0);
+  const bachelor = new Array(24).fill(0);
+  allEvents.forEach(e=>{
+    const h = israelHour(e.ts);
+    totals[h] += 1;
+    if(e.name === 'whatsapp-clicks') wa[h] += 1;
+    if(e.name === 'bachelor-party-clicks' || e.name === 'bachelor-details-clicks') bachelor[h] += 1;
+  });
+  return {totals, wa, bachelor};
+}
+
+function hourRangeLabel(h){
+  const pad = n => String(n).padStart(2,'0');
+  return pad(h) + ':00–' + pad((h + 1) % 24) + ':00';
+}
+
+function renderHourlySummary(stats){
+  const el = document.getElementById('hourly-summary');
+  if(!el) return;
+  if(allEvents.length === 0){
+    el.textContent = 'אין עדיין מספיק נתונים כדי לזהות שעות שיא. הנתונים יצטברו ככל שיהיו יותר כניסות לאתר.';
+    return;
+  }
+
+  const topN = (arr, n) => arr.map((v,h)=>({h, v})).filter(x=> x.v > 0).sort((a,b)=> b.v - a.v).slice(0, n);
+  const topTotal = topN(stats.totals, 3);
+  const topWa = topN(stats.wa, 1);
+  const topBachelor = topN(stats.bachelor, 1);
+
+  let html = '<div style="margin-bottom:8px;"><b style="color:var(--gold-light);">שעות השיא הכלליות באתר: </b>' +
+    (topTotal.length ? topTotal.map(x=> hourRangeLabel(x.h) + ' (' + x.v + ' כניסות)').join(', ') : 'אין מספיק נתונים') +
+    '</div>';
+  html += '<div style="margin-bottom:8px;"><b style="color:var(--wa-green);">הכי הרבה פניות וואטסאפ: </b>' +
+    (topWa.length ? hourRangeLabel(topWa[0].h) + ' (' + topWa[0].v + ' פניות)' : 'אין מספיק נתונים') +
+    '</div>';
+  html += '<div><b style="color:#FFA94D;">הכי הרבה התעניינות במסיבות רווקים וחבילות: </b>' +
+    (topBachelor.length ? hourRangeLabel(topBachelor[0].h) + ' (' + topBachelor[0].v + ' לחיצות)' : 'אין עדיין מספיק נתונים') +
+    '</div>';
+
+  el.innerHTML = html;
+}
+
+function renderHourlyChart(fetchFailed){
+  const summaryEl = document.getElementById('hourly-summary');
+  if(fetchFailed){
+    clearCanvas('hourly-chart');
+    if(summaryEl) summaryEl.innerHTML = '<span style="color:#ff6b6b;">שגיאה בטעינת הנתונים מהשרת.</span>';
+    return;
+  }
+  const stats = computeHourlyStats();
+  renderHourlySummary(stats);
+  const categories = Array.from({length:24}, (_, h)=> String(h).padStart(2,'0'));
+  drawBarChart('hourly-chart', categories, [
+    {data: stats.totals, color:'#FFA9FE'},
+    {data: stats.wa, color:'#25D366'},
+    {data: stats.bachelor, color:'#FFA94D'}
+  ], {height:220});
+}
+
+// Israel weekday index (0=ראשון...6=שבת) for a Date, based on the same
+// noon-to-noon "business day" definition used everywhere else in this
+// panel (israelDateParts), so a "day" here always matches the day/week/
+// month table above it.
+const WEEKDAY_NAMES = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function israelWeekdayIndex(date){
+  const {y, mo, d} = israelDateParts(date);
+  return new Date(Date.UTC(y, mo-1, d)).getUTCDay();
+}
+
+function computeWeekdayStats(){
+  const totals = new Array(7).fill(0);
+  const wa = new Array(7).fill(0);
+  const bachelor = new Array(7).fill(0);
+  allEvents.forEach(e=>{
+    const wIdx = israelWeekdayIndex(e.ts);
+    totals[wIdx] += 1;
+    if(e.name === 'whatsapp-clicks') wa[wIdx] += 1;
+    if(e.name === 'bachelor-party-clicks' || e.name === 'bachelor-details-clicks') bachelor[wIdx] += 1;
+  });
+  return {totals, wa, bachelor};
+}
+
+function renderWeekdaySummary(stats){
+  const el = document.getElementById('weekday-summary');
+  if(!el) return;
+  if(allEvents.length === 0){
+    el.textContent = 'אין עדיין מספיק נתונים כדי לזהות ימי שיא. הנתונים יצטברו ככל שיהיו יותר כניסות לאתר.';
+    return;
+  }
+
+  const topN = (arr, n) => arr.map((v,w)=>({w, v})).filter(x=> x.v > 0).sort((a,b)=> b.v - a.v).slice(0, n);
+  const topTotal = topN(stats.totals, 3);
+  const topWa = topN(stats.wa, 1);
+  const topBachelor = topN(stats.bachelor, 1);
+
+  let html = '<div style="margin-bottom:8px;"><b style="color:var(--gold-light);">ימי השיא הכלליים באתר: </b>' +
+    (topTotal.length ? topTotal.map(x=> WEEKDAY_NAMES[x.w] + ' (' + x.v + ' כניסות)').join(', ') : 'אין מספיק נתונים') +
+    '</div>';
+  html += '<div style="margin-bottom:8px;"><b style="color:var(--wa-green);">הכי הרבה פניות וואטסאפ ביום: </b>' +
+    (topWa.length ? WEEKDAY_NAMES[topWa[0].w] + ' (' + topWa[0].v + ' פניות)' : 'אין מספיק נתונים') +
+    '</div>';
+  html += '<div><b style="color:#FFA94D;">הכי הרבה התעניינות במסיבות רווקים וחבילות ביום: </b>' +
+    (topBachelor.length ? WEEKDAY_NAMES[topBachelor[0].w] + ' (' + topBachelor[0].v + ' לחיצות)' : 'אין עדיין מספיק נתונים') +
+    '</div>';
+
+  el.innerHTML = html;
+}
+
+function renderWeekdayChart(fetchFailed){
+  const summaryEl = document.getElementById('weekday-summary');
+  if(fetchFailed){
+    clearCanvas('weekday-chart');
+    if(summaryEl) summaryEl.innerHTML = '<span style="color:#ff6b6b;">שגיאה בטעינת הנתונים מהשרת.</span>';
+    return;
+  }
+  const stats = computeWeekdayStats();
+  renderWeekdaySummary(stats);
+  drawBarChart('weekday-chart', WEEKDAY_NAMES, [
+    {data: stats.totals, color:'#FFA9FE'},
+    {data: stats.wa, color:'#25D366'},
+    {data: stats.bachelor, color:'#FFA94D'}
+  ], {height:220});
+}
+
+const WA_LOC_LABELS = {
+  'header': 'כותרת עליונה (Header)',
+  'hero': 'הירו - למעלה בדף',
+  'about': 'אזור "עלינו" / סטטיסטיקות',
+  'bachelor-party': 'סקשן מסיבת רווקים',
+  'cta-band': 'באנר קריאה לפעולה',
+  'group-note': 'הערת "מגיעים בקבוצה"',
+  'contact-info': 'מספר הטלפון בפרטי יצירת קשר',
+  'contact-form': 'טופס יצירת קשר (בואו נדבר)',
+  'promo-bar': 'באנר פרומו (דף FAQ)',
+  'fab': 'כפתור צף (דף FAQ)',
+  'other': 'לא מזוהה',
+  '': 'לא ידוע (מלפני העדכון)'
+};
+
+function renderWhatsappBreakdown(fetchFailed){
+  const box = document.getElementById('wa-breakdown');
+  if(!box) return;
+
+  if(fetchFailed){
+    box.innerHTML = '<div style="color:#ff6b6b;font-size:0.85rem;">שגיאה בטעינת הנתונים.</div>';
+    return;
+  }
+
+  const waEvents = allEvents.filter(e=> e.name === 'whatsapp-clicks');
+  const counts = {};
+  waEvents.forEach(e=>{
+    const key = e.location || '';
+    counts[key] = (counts[key] || 0) + 1;
+  });
+
+  const allBlank = waEvents.length > 0 && waEvents.every(e=> !e.location);
+
+  if(waEvents.length === 0){
+    box.innerHTML = '<div style="color:var(--text-dim);font-size:0.85rem;">אין עדיין נתוני לחיצות WhatsApp.</div>';
+    return;
+  }
+
+  let html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+  Object.entries(counts).sort((a,b)=> b[1]-a[1]).forEach(([key, count])=>{
+    const label = WA_LOC_LABELS[key] || key;
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-alt);border-radius:8px;">' +
+      '<span style="font-size:0.85rem;color:var(--text);">' + label + '</span>' +
+      '<span style="font-weight:800;color:var(--gold-light);">' + count + '</span>' +
+      '</div>';
+  });
+  html += '</div>';
+
+  if(allBlank){
+    html += '<div style="margin-top:12px;color:var(--text-dim);font-size:0.78rem;">⚠️ כל הלחיצות מסומנות "לא ידוע" - כנראה שהסקריפט (Apps Script) עדיין לא שומר את שדה ה-location. צריך לעדכן אותו כדי לראות פירוט אמיתי לפי כפתור.</div>';
+  }
+
+  box.innerHTML = html;
+}
+
+// Rolling reset point for the top stat cards: the most recent 12:00 noon,
+// Israel time (Asia/Jerusalem) - always, regardless of the timezone the
+// admin panel happens to be opened from. Purely time-based, so it "resets"
+// automatically every day with no stored state and no deletion of the
+// underlying event log.
+function getStatsResetPeriod(){
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  });
+  const parts = {};
+  fmt.formatToParts(now).forEach(p=>{ if(p.type !== 'literal') parts[p.type] = p.value; });
+  const y = parseInt(parts.year,10), mo = parseInt(parts.month,10), d = parseInt(parts.day,10);
+  let h = parseInt(parts.hour,10); if(h === 24) h = 0;
+  const mi = parseInt(parts.minute,10), s = parseInt(parts.second,10);
+
+  const israelWallMs = Date.UTC(y, mo-1, d, h, mi, s);
+  const offsetMs = israelWallMs - now.getTime();
+  const noonWallMs = Date.UTC(y, mo-1, d, 12, 0, 0);
+  const boundaryWallMs = (israelWallMs >= noonWallMs) ? noonWallMs : (noonWallMs - 24*60*60*1000);
+  return new Date(boundaryWallMs - offsetMs);
+}
+
+// All period grouping (day/week/month/year) is anchored to Israel "business
+// days" that run 12:00 noon to the next day's 12:00 noon (Asia/Jerusalem) -
+// matching the top summary cards' reset point exactly, so a "today" row in
+// the table always agrees with the top cards. Not the viewing browser's
+// local timezone, and not a midnight-to-midnight calendar day.
+function israelDateParts(date){
+  const shifted = new Date(date.getTime() - 12*60*60*1000);
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const parts = {};
+  fmt.formatToParts(shifted).forEach(p=>{ if(p.type !== 'literal') parts[p.type] = p.value; });
+  return { y: parseInt(parts.year,10), mo: parseInt(parts.month,10), d: parseInt(parts.day,10) };
+}
+
+function getWeekStart(date){
+  // Israeli week starts Sunday. weekday is computed off the Israel-local
+  // calendar date (timezone doesn't affect which weekday a date falls on).
+  const {y, mo, d} = israelDateParts(date);
+  const asUTC = new Date(Date.UTC(y, mo-1, d));
+  asUTC.setUTCDate(asUTC.getUTCDate() - asUTC.getUTCDay());
+  return { y: asUTC.getUTCFullYear(), mo: asUTC.getUTCMonth()+1, d: asUTC.getUTCDate() };
+}
+
+function periodKey(date, view){
+  const {y, mo, d} = israelDateParts(date);
+  const m = String(mo).padStart(2,'0');
+  const dd = String(d).padStart(2,'0');
+  if(view === 'day') return y + '-' + m + '-' + dd;
+  if(view === 'week'){
+    const ws = getWeekStart(date);
+    return ws.y + '-' + String(ws.mo).padStart(2,'0') + '-' + String(ws.d).padStart(2,'0');
+  }
+  if(view === 'month') return y + '-' + m;
+  return String(y);
+}
+
+function periodLabel(key, view){
+  if(view === 'year') return key;
+  const parts = key.split('-');
+  if(view === 'month'){
+    const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    return months[parseInt(parts[1],10) - 1] + ' ' + parts[0];
+  }
+  if(view === 'week'){
+    const start = new Date(parseInt(parts[0],10), parseInt(parts[1],10) - 1, parseInt(parts[2],10));
+    const end = new Date(start);
+    end.setDate(end.getDate() + 6);
+    const fmt = dt => String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0');
+    return fmt(start) + '–' + fmt(end);
+  }
+  return parts[2] + '/' + parts[1] + '/' + parts[0];
+}
+
+function setStatsView(view){
+  statsView = view;
+  document.querySelectorAll('.stats-view-btn').forEach(b=> b.classList.toggle('active', b.dataset.view === view));
+  renderPeriodTable();
+}
+
+function renderPeriodTable(fetchFailed){
+  const table = document.getElementById('stats-period-table');
+  if(!table) return;
+  document.querySelectorAll('.stats-view-btn').forEach(b=> b.classList.toggle('active', b.dataset.view === statsView));
+
+  if(fetchFailed){
+    table.innerHTML = '<tbody><tr><td style="text-align:center;color:#ff6b6b;padding:16px;">שגיאה בטעינת הנתונים מהשרת (חיבור איטי או נכשל). לחצו על "רענון סטטיסטיקות" למעלה כדי לנסות שוב.</td></tr></tbody>';
+    clearCanvas('stats-period-chart');
+    return;
+  }
+
+  const grouped = {};
+  allEvents.forEach(e=>{
+    const key = periodKey(e.ts, statsView);
+    if(!grouped[key]) grouped[key] = {};
+    grouped[key][e.name] = (grouped[key][e.name] || 0) + 1;
+  });
+
+  const limit = statsView === 'day' ? 30 : (statsView === 'week' ? 12 : (statsView === 'month' ? 24 : 10));
+  const periods = Object.keys(grouped).sort().reverse().slice(0, limit);
+
+  let html = '<thead><tr><th>תקופה</th>';
+  STAT_COUNTERS.forEach(c=> html += "<th" + (c.key === 'whatsapp-clicks' ? " class='wa-col'" : '') + " title='" + c.label.replace(/'/g,"&#39;") + "'>" + c.icon + '</th>');
+  html += '<th>סה"כ</th></tr></thead><tbody>';
+
+  if(periods.length === 0){
+    html += '<tr><td colspan="' + (STAT_COUNTERS.length + 2) + '" style="text-align:center;color:var(--text-dim);">אין נתונים עדיין</td></tr>';
+  } else {
+    periods.forEach(key=>{
+      const row = grouped[key];
+      let total = 0;
+      let cells = '';
+      STAT_COUNTERS.forEach(c=>{
+        const v = row[c.key] || 0;
+        total += v;
+        cells += (c.key === 'whatsapp-clicks' ? '<td class="wa-col">' : '<td>') + (v || '–') + '</td>';
+      });
+      html += '<tr><td>' + periodLabel(key, statsView) + '</td>' + cells + '<td><b>' + total + '</b></td></tr>';
+    });
+  }
+  html += '</tbody>';
+  table.innerHTML = html;
+
+  renderPeriodChartFromGrouped(grouped, periods.slice().reverse(), statsView);
+}
+
+let chartResizeTimer = null;
+window.addEventListener('resize', ()=>{
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(()=>{
+    if(document.getElementById('dashboard').style.display !== 'none'){
+      renderPeriodTable();
+      renderHourlyChart();
+      renderWeekdayChart();
+      renderVisitsTrendChart();
+    }
+  }, 250);
+});
+
+function exportEventsCSV(){
+  let csv = '﻿תאריך ושעה,סוג אירוע,מיקום\n';
+  allEvents.slice().sort((a,b)=> a.ts - b.ts).forEach(e=>{
+    csv += '"' + e.ts.toLocaleString('he-IL') + '","' + e.name + '","' + (e.location || '') + '"\n';
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'bucharest365-events-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Content editor ---------- */
+let doc = null;
+const pendingTextChanges = {};
+const pendingFiles = {};
+const fixedFilenames = {};
+
+const TEXT_FIELDS = [
+  {key:'hero-title-line1', label:'הירו — כותרת (שורה 1)', group:'הירו'},
+  {key:'hero-title-accent', label:'הירו — כותרת מודגשת (שורה 2)', group:'הירו'},
+  {key:'hero-lead', label:'הירו — טקסט משנה', group:'הירו'},
+  {key:'card1-title', label:'כרטיס 1 — כותרת', group:'כרטיסי שירות'},
+  {key:'card1-desc', label:'כרטיס 1 — תיאור', group:'כרטיסי שירות'},
+  {key:'card2-title', label:'כרטיס 2 — כותרת', group:'כרטיסי שירות'},
+  {key:'card2-desc', label:'כרטיס 2 — תיאור', group:'כרטיסי שירות'},
+  {key:'card3-title', label:'כרטיס 3 — כותרת', group:'כרטיסי שירות'},
+  {key:'card3-desc', label:'כרטיס 3 — תיאור', group:'כרטיסי שירות'},
+  {key:'card4-title', label:'כרטיס 4 — כותרת', group:'כרטיסי שירות'},
+  {key:'card4-desc', label:'כרטיס 4 — תיאור', group:'כרטיסי שירות'},
+  {key:'card5-title', label:'כרטיס 5 — כותרת', group:'כרטיסי שירות'},
+  {key:'card5-desc', label:'כרטיס 5 — תיאור', group:'כרטיסי שירות'},
+  {key:'card6-title', label:'כרטיס 6 — כותרת', group:'כרטיסי שירות'},
+  {key:'card6-desc', label:'כרטיס 6 — תיאור', group:'כרטיסי שירות'},
+  {key:'about-p1', label:'עלינו — פסקה 1', group:'עלינו'},
+  {key:'about-p2', label:'עלינו — פסקה 2', group:'עלינו'},
+  {key:'faq1-q', label:'שאלה 1 — שאלה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq1-a', label:'שאלה 1 — תשובה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq2-q', label:'שאלה 2 — שאלה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq2-a', label:'שאלה 2 — תשובה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq3-q', label:'שאלה 3 — שאלה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq3-a', label:'שאלה 3 — תשובה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq4-q', label:'שאלה 4 — שאלה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'faq4-a', label:'שאלה 4 — תשובה', group:'שאלות נפוצות (עמוד הבית)'},
+  {key:'footer-tagline', label:'פוטר — משפט', group:'פוטר'},
+];
+
+const IMAGE_FIELDS = [
+  {key:'logo-img', label:'לוגו (כותרת + פוטר)', group:'לוגו', fixedName:true},
+  {key:'hero-bg-img', label:'תמונת רקע להירו', group:'הירו', fixedName:true, isBg:true},
+  {key:'card1-img', label:'תמונת כרטיס 1', group:'כרטיסי שירות', targetName:'card1.jpg'},
+  {key:'card2-img', label:'תמונת כרטיס 2', group:'כרטיסי שירות', targetName:'card2.jpg'},
+  {key:'card3-img', label:'תמונת כרטיס 3', group:'כרטיסי שירות', targetName:'card3.jpg'},
+  {key:'card4-img', label:'תמונת כרטיס 4', group:'כרטיסי שירות', targetName:'card4.jpg'},
+  {key:'card5-img', label:'תמונת כרטיס 5', group:'כרטיסי שירות', targetName:'card5.jpg'},
+  {key:'card6-img', label:'תמונת כרטיס 6', group:'כרטיסי שירות', targetName:'card6.jpg'},
+  {key:'about-img', label:"תמונת גולן כ' (עלינו)", group:'עלינו', fixedName:true},
+];
+
+const GROUP_ORDER = ['הירו','לוגו','כרטיסי שירות','עלינו','רילים מאינסטגרם','שאלות נפוצות (עמוד הבית)','פוטר'];
+
+/* ---------- Reels manager ---------- */
+let reelsState = [];   // {num, key, link, file, cardEl, isNew}
+let reelCounter = 0;   // never reused, even after removal
+
+function loadReelsState(){
+  reelsState = [];
+  const grid = doc.getElementById('reelsGrid');
+  if(!grid) return;
+  const cards = Array.from(grid.querySelectorAll('.reel-card'));
+  cards.forEach((cardEl, i)=>{
+    const a = cardEl.querySelector('a');
+    const num = i + 1;
+    reelsState.push({
+      num,
+      key: 'reel' + num,
+      link: a ? (a.getAttribute('href') || '') : '',
+      file: null,
+      cardEl,
+      isNew:false
+    });
+  });
+  reelCounter = cards.length;
+}
+
+function renderReelsGroup(container){
+  const box = document.createElement('div');
+  box.className = 'group';
+  box.innerHTML = '<h2>רילים מאינסטגרם</h2>';
+  const list = document.createElement('div');
+  list.id = 'reels-list';
+  box.appendChild(list);
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-reel-btn';
+  addBtn.textContent = '+ הוספת רילס חדש';
+  addBtn.onclick = addReel;
+  box.appendChild(addBtn);
+  container.appendChild(box);
+  renderReelsList();
+}
+
+function renderReelsList(){
+  const list = document.getElementById('reels-list');
+  if(!list) return;
+  list.innerHTML = '';
+  reelsState.forEach((reel, idx)=>{
+    const row = document.createElement('div');
+    row.className = 'reel-row' + (reel._changed ? ' changed' : '');
+    const thumbSrc = reel.file ? URL.createObjectURL(reel.file) : ('reel' + reel.num + '.jpg');
+    row.innerHTML =
+      '<img class="thumb" src="' + thumbSrc + '" onerror="this.style.opacity=0.3">' +
+      '<div class="meta">' +
+        '<label>קישור לרילס באינסטגרם' + (reel.isNew ? ' <span class="new-badge">חדש</span>' : '') + '</label>' +
+        '<input type="text" dir="ltr" placeholder="https://www.instagram.com/reel/..." value="' + (reel.link || '').replace(/"/g,'&quot;') + '" oninput="handleReelLinkChange(' + idx + ', this.value)">' +
+        '<label style="margin-top:4px;">תמונת תצוגה (אופציונלי אם לא משנים)</label>' +
+        '<input type="file" accept="image/*" onchange="handleReelImageChange(' + idx + ', this)">' +
+      '</div>' +
+      '<button type="button" class="del-btn" onclick="removeReel(' + idx + ')">מחיקה</button>';
+    list.appendChild(row);
+  });
+}
+
+function handleReelLinkChange(idx, value){
+  const reel = reelsState[idx];
+  if(!reel) return;
+  reel.link = value;
+  reel._changed = true;
+  const a = reel.cardEl.querySelector('a');
+  if(a) a.setAttribute('href', value);
+  markReelRowChanged(idx);
+  updateChangedCount();
+}
+
+function handleReelImageChange(idx, input){
+  const reel = reelsState[idx];
+  const file = input.files[0];
+  if(!reel || !file) return;
+  reel.file = file;
+  reel._changed = true;
+  const img = reel.cardEl.querySelector('img');
+  if(img) img.setAttribute('src', 'reel' + reel.num + '.jpg');
+  markReelRowChanged(idx);
+  renderReelsList();
+  updateChangedCount();
+}
+
+function markReelRowChanged(idx){
+  const list = document.getElementById('reels-list');
+  if(!list) return;
+  const row = list.children[idx];
+  if(row) row.classList.add('changed');
+}
+
+function addReel(){
+  const grid = doc.getElementById('reelsGrid');
+  if(!grid) return;
+  reelCounter += 1;
+  const num = reelCounter;
+  const cardEl = doc.createElement('div');
+  cardEl.className = 'reel-card';
+  cardEl.setAttribute('data-reel', 'reel' + num);
+  const a = doc.createElement('a');
+  a.setAttribute('href', '#');
+  a.setAttribute('target', '_blank');
+  a.setAttribute('rel', 'noopener');
+  const img = doc.createElement('img');
+  img.setAttribute('src', 'reel' + num + '.jpg');
+  img.setAttribute('alt', 'רילס מהאינסטגרם - Bucharest365');
+  a.appendChild(img);
+  cardEl.appendChild(a);
+  grid.appendChild(cardEl);
+
+  reelsState.push({num, key:'reel'+num, link:'', file:null, cardEl, isNew:true, _changed:true});
+  renderReelsList();
+  updateChangedCount();
+}
+
+function removeReel(idx){
+  const reel = reelsState[idx];
+  if(!reel) return;
+  if(!confirm('למחוק את הרילס הזה מהאתר?')) return;
+  if(reel.cardEl && reel.cardEl.parentNode) reel.cardEl.parentNode.removeChild(reel.cardEl);
+  reelsState.splice(idx, 1);
+  renderReelsList();
+  updateChangedCount();
+}
+
+function countReelChanges(){
+  return reelsState.filter(r=>r._changed).length;
+}
+
+async function loadContent(){
+  const statusEl = document.getElementById('editor-status');
+  try{
+    const r = await fetch('index.html?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('fetch failed');
+    const html = await r.text();
+    doc = new DOMParser().parseFromString(html, 'text/html');
+
+    // capture fixed filenames
+    const heroSection = doc.querySelector('[data-edit-bg]');
+    if(heroSection) fixedFilenames['hero-bg-img'] = heroSection.getAttribute('data-bg-filename') || 'hero-bg.jpg';
+    const logoEl = doc.querySelector('[data-edit="logo-img"]');
+    if(logoEl) fixedFilenames['logo-img'] = logoEl.getAttribute('src');
+    const aboutEl = doc.querySelector('[data-edit="about-img"]');
+    if(aboutEl) fixedFilenames['about-img'] = aboutEl.getAttribute('src');
+
+    loadReelsState();
+    buildForm();
+    statusEl.textContent = 'התוכן נטען בהצלחה מהאתר החי. עורכים למטה ↓';
+    statusEl.classList.add('ready');
+  }catch(e){
+    statusEl.textContent = 'שגיאה בטעינת תוכן האתר. רעננו את הדף ונסו שוב.';
+  }
+}
+
+function buildForm(){
+  const container = document.getElementById('editor-groups');
+  container.innerHTML = '';
+  const groups = {};
+  GROUP_ORDER.forEach(g => groups[g] = document.createElement('div'));
+
+  GROUP_ORDER.forEach(g=>{
+    const box = groups[g];
+    box.className = 'group';
+    box.innerHTML = '<h2>' + g + '</h2>';
+  });
+
+  // images first within their group, then texts
+  IMAGE_FIELDS.forEach(field=>{
+    const el = doc.querySelector('[data-edit="' + field.key + '"], [data-edit-bg="' + field.key + '"]');
+    if(!el) return;
+    const currentSrc = field.isBg ? fixedFilenames[field.key] : el.getAttribute('src');
+    const wrap = document.createElement('div');
+    wrap.className = 'field img-field';
+    wrap.id = 'field-' + field.key;
+    wrap.innerHTML =
+      '<img class="thumb" src="' + currentSrc + '" onerror="this.style.opacity=0.3">' +
+      '<div class="meta">' +
+        '<label>' + field.label + '</label>' +
+        '<input type="file" accept="image/*" onchange="handleImageChange(\'' + field.key + '\', this)">' +
+      '</div>';
+    groups[field.group].appendChild(wrap);
+  });
+
+  TEXT_FIELDS.forEach(field=>{
+    const el = doc.querySelector('[data-edit="' + field.key + '"]');
+    if(!el) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.id = 'field-' + field.key;
+    const isLong = field.key.endsWith('-desc') || field.key.endsWith('-a') || field.key.startsWith('about-p') || field.key === 'hero-lead';
+    wrap.innerHTML =
+      '<label>' + field.label + '</label>' +
+      '<textarea rows="' + (isLong ? 3 : 2) + '" oninput="handleTextChange(\'' + field.key + '\', this.value)">' + el.textContent.trim() + '</textarea>';
+    groups[field.group].appendChild(wrap);
+  });
+
+  GROUP_ORDER.forEach(g=>{
+    if(g === 'רילים מאינסטגרם'){
+      renderReelsGroup(container);
+      return;
+    }
+    if(groups[g].children.length > 1) container.appendChild(groups[g]);
+  });
+}
+
+function handleTextChange(key, value){
+  const el = doc.querySelector('[data-edit="' + key + '"]');
+  if(!el) return;
+  el.textContent = value;
+  pendingTextChanges[key] = value;
+  document.getElementById('field-' + key).classList.add('changed');
+  updateChangedCount();
+}
+
+function handleImageChange(key, input){
+  const file = input.files[0];
+  if(!file) return;
+  pendingFiles[key] = file;
+  const url = URL.createObjectURL(file);
+  const wrap = document.getElementById('field-' + key);
+  wrap.classList.add('changed');
+  wrap.querySelector('.thumb').src = url;
+
+  const field = IMAGE_FIELDS.find(f=>f.key===key);
+  if(field && !field.fixedName && !field.isBg){
+    const el = doc.querySelector('[data-edit="' + key + '"]');
+    if(el) el.setAttribute('src', field.targetName);
+  }
+  updateChangedCount();
+}
+
+function updateChangedCount(){
+  const n = Object.keys(pendingTextChanges).length + Object.keys(pendingFiles).length + countReelChanges();
+  document.getElementById('changed-count').textContent = n;
+}
+
+function serializeDoc(){
+  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+
+function previewChanges(){
+  if(!doc){ alert('התוכן עדיין נטען, רגע...'); return; }
+  const blob = new Blob([serializeDoc()], {type:'text/html'});
+  window.open(URL.createObjectURL(blob), '_blank');
+}
+
+function downloadBlob(content, filename, type){
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function downloadFile(file, filename){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function exportAll(){
+  if(!doc){ alert('התוכן עדיין נטען, רגע...'); return; }
+
+  const newReelsMissingImage = reelsState.filter(r=>r.isNew && !r.file);
+  if(newReelsMissingImage.length){
+    alert('הוספתם רילס חדש בלי להעלות תמונת תצוגה עבורו. יש להעלות תמונה או למחוק את הרילס לפני ההורדה.');
+    return;
+  }
+
+  const totalChanges = Object.keys(pendingTextChanges).length + Object.keys(pendingFiles).length + countReelChanges();
+  if(totalChanges === 0){ alert('אין שינויים להורדה עדיין.'); return; }
+
+  downloadBlob(serializeDoc(), 'index.html', 'text/html');
+
+  let delay = 400;
+  const downloadedNames = [];
+
+  Object.entries(pendingFiles).forEach(([key, file])=>{
+    const field = IMAGE_FIELDS.find(f=>f.key===key);
+    const filename = (field.fixedName || field.isBg) ? fixedFilenames[key] : field.targetName;
+    setTimeout(()=> downloadFile(file, filename), delay);
+    downloadedNames.push(filename);
+    delay += 400;
+  });
+
+  reelsState.forEach(reel=>{
+    if(!reel.file) return;
+    const filename = 'reel' + reel.num + '.jpg';
+    setTimeout(()=> downloadFile(reel.file, filename), delay);
+    downloadedNames.push(filename);
+    delay += 400;
+  });
+
+  setTimeout(()=>{
+    alert('הקבצים ירדו להורדות שלכם:\nindex.html' + downloadedNames.map(fn=>'\n'+fn).join('') + '\n\nשלחו לי את הקבצים האלה בצ\'אט כדי שאעלה אותם לאתר החי.');
+  }, delay + 200);
+}
+</script>
+
+</body>
+</html>
