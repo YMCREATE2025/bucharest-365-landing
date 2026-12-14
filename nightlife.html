@@ -157,6 +157,9 @@
 
   .included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:0 auto;}
   .included-item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--neon-box-soft);}
+  .included-item.has-img{flex-direction:column;padding:0;gap:0;overflow:hidden;}
+  .inc-img{width:100%;height:150px;object-fit:cover;display:block;border-bottom:1px solid var(--border);}
+  .inc-body{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;}
   .included-icon{font-size:1.4rem;flex-shrink:0;}
   .included-item h4{font-size:0.98rem;margin-bottom:4px;color:var(--gold-light);text-shadow:var(--neon-text);}
   .included-item p{color:var(--text-dim);font-size:0.88rem;}
@@ -279,12 +282,12 @@
     <span class="sec-eyebrow" style="text-align:center;display:block;">ביום</span>
     <h2 class="sec-title" style="text-align:center;margin-bottom:36px;">אטרקציות יום בבוקרשט וסביבתה</h2>
     <div class="included-grid">
-      <div class="included-item"><span class="included-icon">🏎️</span><div><h4>קרטינג</h4><p>מסלול מרוצים אמיתי לקבוצה - תחרות מהירה וכיפית לפני שיוצאים ללילה.</p></div></div>
-      <div class="included-item"><span class="included-icon">🏞️</span><div><h4>טיול נופים מחוץ לבוקרשט</h4><p>יציאה ליום שלם לטירות, הרים או כפרים ציוריים מחוץ לעיר, עם נהג צמוד.</p></div></div>
-      <div class="included-item"><span class="included-icon">🏍️</span><div><h4>טרקטורונים</h4><p>רכיבת שטח אדרנלינית בטבע שמסביב לבוקרשט - חוויה מעולה לקבוצת חברים.</p></div></div>
-      <div class="included-item"><span class="included-icon">🎯</span><div><h4>פיינבול</h4><p>קרב פיינבול מאורגן לקבוצה - אטרקציה מצוינת למסיבת רווקים או יום גיבוש.</p></div></div>
-      <div class="included-item"><span class="included-icon">🏊</span><div><h4>בריכות בעונה</h4><p>יום רגוע בבריכות ובבתי מלון מפנקים, בעונה החמה - מנוחה לפני הלילה.</p></div></div>
-      <div class="included-item"><span class="included-icon">🧖</span><div><h4>טרמה</h4><p>קומפלקס הספא והבריכות המפורסם של בוקרשט - יום שלם של פינוק ומים חמים.</p></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="karting-cine.jpg" alt="קרטינג" loading="lazy"><div class="inc-body"><span class="included-icon">🏎️</span><div><h4>קרטינג</h4><p>מסלול מרוצים אמיתי לקבוצה - תחרות מהירה וכיפית לפני שיוצאים ללילה.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="castle-cine.jpg" alt="טיול נופים - טירה ברומניה" loading="lazy"><div class="inc-body"><span class="included-icon">🏞️</span><div><h4>טיול נופים מחוץ לבוקרשט</h4><p>יציאה ליום שלם לטירות, הרים או כפרים ציוריים מחוץ לעיר, עם נהג צמוד.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="atv-cine.jpg" alt="טרקטורונים" loading="lazy"><div class="inc-body"><span class="included-icon">🏍️</span><div><h4>טרקטורונים</h4><p>רכיבת שטח אדרנלינית בטבע שמסביב לבוקרשט - חוויה מעולה לקבוצת חברים.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="paintball-cine.jpg" alt="פיינטבול" loading="lazy"><div class="inc-body"><span class="included-icon">🎯</span><div><h4>פיינבול</h4><p>קרב פיינבול מאורגן לקבוצה - אטרקציה מצוינת למסיבת רווקים או יום גיבוש.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="pool-cine.jpg" alt="בריכה" loading="lazy"><div class="inc-body"><span class="included-icon">🏊</span><div><h4>בריכות בעונה</h4><p>יום רגוע בבריכות ובבתי מלון מפנקים, בעונה החמה - מנוחה לפני הלילה.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="therme-cine.jpg" alt="טרמה בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🧖</span><div><h4>טרמה</h4><p>קומפלקס הספא והבריכות המפורסם של בוקרשט - יום שלם של פינוק ומים חמים.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -294,12 +297,12 @@
     <span class="sec-eyebrow" style="text-align:center;display:block;">בלילה</span>
     <h2 class="sec-title" style="text-align:center;margin-bottom:36px;">אטרקציות לילה בבוקרשט</h2>
     <div class="included-grid">
-      <div class="included-item"><span class="included-icon">🎶</span><div><h4>מועדונים</h4><p>ממוזיקה אלקטרונית ועד מועדוני VIP עם שולחנות ובקבוקים - לכל סגנון וקהל.</p></div></div>
-      <div class="included-item"><span class="included-icon">🍸</span><div><h4>דאנסברים</h4><p>ברים עם רחבת ריקודים ואווירה סוערת, אופציה מצוינת לפתיחת ערב.</p></div></div>
-      <div class="included-item"><span class="included-icon">🍽️</span><div><h4>מסעדות מיוחדות</h4><p>ארוחת ערב באווירה ייחודית לפני שממשיכים לחלק הסוער של הלילה.</p></div></div>
-      <div class="included-item"><span class="included-icon">💃</span><div><h4>מועדוני חשפנות</h4><p>מהמועדונים המוכרים באירופה, עם כניסת VIP ושולחן שמור לפי בקשה.</p></div></div>
-      <div class="included-item"><span class="included-icon">🚗</span><div><h4>לימוזינות</h4><p>נסיעה בין היעדים בסטייל, עם שמפניה ותאורה - חלק בלתי נפרד מהלילה.</p></div></div>
-      <div class="included-item"><span class="included-icon">🌆</span><div><h4>רופטופים</h4><p>ברים על גגות עם נוף לעיר - התחלה אלגנטית לערב או סיום רגוע ללילה.</p></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="club-kong-cine.jpg" alt="מועדון בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🎶</span><div><h4>מועדונים</h4><p>ממוזיקה אלקטרונית ועד מועדוני VIP עם שולחנות ובקבוקים - לכל סגנון וקהל.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="club-freddo-cine.jpg" alt="דאנס בר בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🍸</span><div><h4>דאנסברים</h4><p>ברים עם רחבת ריקודים ואווירה סוערת, אופציה מצוינת לפתיחת ערב.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="restaurant-special-cine.jpg" alt="מסעדה בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🍽️</span><div><h4>מסעדות מיוחדות</h4><p>ארוחת ערב באווירה ייחודית לפני שממשיכים לחלק הסוער של הלילה.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="gentleman-club-cine.jpg" alt="מועדון בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">💃</span><div><h4>מועדוני חשפנות</h4><p>מהמועדונים המוכרים באירופה, עם כניסת VIP ושולחן שמור לפי בקשה.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="limo-hummer-cinematic.jpg" alt="לימוזינה בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🚗</span><div><h4>לימוזינות</h4><p>נסיעה בין היעדים בסטייל, עם שמפניה ותאורה - חלק בלתי נפרד מהלילה.</p></div></div></div>
+      <div class="included-item has-img"><img class="inc-img" src="rooftop-bucharest-cine.jpg" alt="רופטופ בבוקרשט" loading="lazy"><div class="inc-body"><span class="included-icon">🌆</span><div><h4>רופטופים</h4><p>ברים על גגות עם נוף לעיר - התחלה אלגנטית לערב או סיום רגוע ללילה.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -330,7 +333,7 @@
 
       <div class="rest-card">
         <div class="rest-media">
-          <img class="rest-img" src="gentleman-club.jpg" alt="מועדוני חשפנות ואטרקציות לילה בבוקרשט" loading="lazy">
+          <img class="rest-img" src="gentleman-club-cine.jpg" alt="מועדוני חשפנות ואטרקציות לילה בבוקרשט" loading="lazy">
           <div class="rest-title-overlay"><span class="rest-tag">מועדוני חשפנות</span><h3>gentleman clubs מובילים</h3></div>
         </div>
         <div class="rest-body">
